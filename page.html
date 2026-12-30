@@ -3,109 +3,97 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Outbreak City · De proche en proche</title>
+<title>Outbreak City</title>
 <style>
-:root{--encre:#22303a;--doux:#5b6870;--papier:#fbf6e9;--page:#fffdf6;--trait:#d9cfb6;--vert:#1b7a48;--rouge:#c2331f;--bleu:#2557b8;--orange:#d9730d;--violet:#6b3fa0;--jaune:#f4c430}
+:root{--encre:#1f2421;--gris:#5c625e;--trait:#c9cdca;--vert:#1b7a3d;--rouge:#c2331f}
 *{box-sizing:border-box}
-body{margin:0;background:var(--papier);color:var(--encre);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
-main,header,footer{max-width:1320px;margin:auto;padding:0 20px}
-h1,h2,h3{font-family:Rockwell,"Roboto Slab",Georgia,serif;line-height:1.2;margin:0}
-header{display:flex;align-items:baseline;gap:4px 16px;flex-wrap:wrap;padding-top:18px;padding-bottom:12px}
-h1{font-size:28px}header p{margin:0;color:var(--doux)}
-#date{margin-left:auto;font-weight:600}
-h2{font-size:22px;margin-bottom:8px}h3{font-size:17px;margin-bottom:4px}
-.jeu{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:22px;align-items:start}
-.cadre{border:3px solid var(--encre);border-radius:6px;overflow-x:auto;background:#a7c48a}
-canvas#carte{display:block;width:100%;image-rendering:pixelated;cursor:pointer}
-.legende{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 8px;font-size:15px}
-.legende i{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:4px;color:#fff;font:700 13px/1 sans-serif;margin-right:6px;vertical-align:-3px}
-.barre{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
-.barre input[type=range]{flex:1;min-width:140px;accent-color:var(--encre)}
-.heure{font-variant-numeric:tabular-nums;font-weight:600;min-width:64px}
-button,select,input,textarea{font:inherit;color:inherit}
-button,select{background:var(--page);border:1.5px solid var(--encre);border-radius:6px;padding:7px 12px;cursor:pointer}
-button:hover:not(:disabled){background:#f0e6cb}button:disabled{opacity:.45;cursor:default}
-button.fort{background:var(--encre);color:#fff;font-weight:600;width:100%;padding:11px}
-button.fort:hover:not(:disabled){background:#364a58}
-:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
-.fiche{background:var(--page);border:1.5px solid var(--trait);border-radius:8px;padding:16px;margin-bottom:14px}
-.fiche p{margin:6px 0}
-fieldset{border:0;padding:0;margin:0 0 14px}legend{font-weight:600;padding:0;margin-bottom:5px}
-.choix{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
-.choix label{position:relative;display:grid;place-items:center;text-align:center;border:1.5px solid var(--trait);border-radius:6px;padding:7px 6px;cursor:pointer;font-size:15px;line-height:1.25;background:#fff}
-.choix input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.choix label:has(:checked){border-color:var(--encre);background:var(--encre);color:#fff}
-.choix label:has(:focus-visible){outline:3px solid var(--orange);outline-offset:2px}
-.actions{display:grid;gap:8px;margin-top:12px}
-.note{color:var(--doux);font-size:14px}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:right;padding:4px 6px;border-bottom:1px solid var(--trait);font-variant-numeric:tabular-nums}
-th:first-child,td:first-child{text-align:left;font-weight:400}thead th{font-weight:600;line-height:1.2;vertical-align:bottom}
-tr.somme td{font-weight:700}
-.pastille{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px}
-.contacts{padding-left:18px;margin:6px 0;max-height:150px;overflow:auto;font-size:15px}
-section.bas{margin-top:28px;padding-top:20px;border-top:3px solid var(--encre)}
-.titre{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}.titre h2{margin:0}
-.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
-.pagecarnet{background:var(--page);border:1.5px solid var(--trait);border-left:8px solid var(--encre);border-radius:4px 8px 8px 4px;padding:12px;display:flex;flex-direction:column;gap:6px;break-inside:avoid}
-.pagecarnet img{width:100%;border-radius:4px;display:block}
-.pagecarnet p{margin:0;font-size:15px}
-.pagecarnet textarea{width:100%;min-height:64px;border:0;border-bottom:1.5px dashed var(--doux);background:transparent;resize:vertical;padding:4px 0}
-.pagecarnet button{align-self:flex-end;font-size:13px;padding:3px 8px;border-color:var(--trait)}
-.villages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
-svg{display:block;width:100%;height:auto}svg text{font:12px "Segoe UI",system-ui,sans-serif;fill:var(--doux)}
-details{margin:8px 0}summary{cursor:pointer;font-weight:600}
-footer{padding-top:22px;padding-bottom:30px;color:var(--doux);font-size:14px}
+body{margin:0;background:#fff;color:var(--encre);font:16px/1.45 "Trebuchet MS","Lucida Grande",Verdana,sans-serif}
+::selection{background:#ffe08a}
+header,main{max-width:1360px;margin:auto;padding:0 24px}
+header{padding-top:20px;padding-bottom:16px}
+h1{font-size:28px;line-height:1.1;margin:0 0 4px}
+h2{font-size:20px;line-height:1.2;margin:0 0 12px}
+p{margin:0 0 10px;max-width:68ch}
+header p{margin:0;max-width:none;color:var(--gris)}
+.jeu{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}
+.cadre{overflow-x:auto}
+canvas{display:block;width:100%;image-rendering:pixelated;cursor:pointer}
+.legende{display:flex;flex-wrap:wrap;gap:4px 20px;margin:12px 0;padding:0;list-style:none}
+.legende li{display:flex;align-items:center;gap:7px}
+.legende b{font-variant-numeric:tabular-nums}
+.legende canvas{width:20px;height:28px;cursor:default}
+.barre{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.barre input{flex:1;min-width:160px;accent-color:var(--encre)}
+.barre output{font-variant-numeric:tabular-nums;min-width:118px}
+button,select,input{font:inherit;color:inherit}
+button,select,input[type=number]{background:#fff;border:1px solid #7b827e;border-radius:4px;padding:6px 10px}
+button,select{cursor:pointer}
+button:hover{background:#eef0ee}
+button.fort{background:var(--encre);border-color:var(--encre);color:#fff;padding:10px 18px}
+button.fort:hover{background:#3b433e}
+button.lien{border:0;padding:0;background:none;text-decoration:underline;text-underline-offset:3px;color:var(--gris)}
+:focus-visible{outline:3px solid #2f6fd0;outline-offset:2px}
+.ligne{display:grid;grid-template-columns:70px 1fr;align-items:center;margin-bottom:8px}
+.formule{margin:20px 0 10px}
+.formule b{font-size:26px;line-height:1.2}
+.formule span{display:block;color:var(--gris);font-size:15px}
+.reglage{display:grid;grid-template-columns:22px 1fr 74px;align-items:center;gap:6px;margin-bottom:4px;font-size:15px}
+.reglage input{padding:3px 6px;width:100%;text-align:right}
+.devine{margin:20px 0 14px}
+.devine label{display:block;margin-bottom:6px;font-weight:700}
+.devine input{width:84px;font-size:20px;text-align:right}
+.erreur{color:var(--rouge);margin:6px 0 0}
+.message{font-size:30px;line-height:1.15;font-weight:700;margin-bottom:10px}
+.message.bravo{color:var(--vert)}
+table{border-collapse:collapse;width:100%;margin:0 0 18px}
+td,th{padding:6px 0 6px 10px;text-align:right;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--trait);font-weight:400}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+thead th{color:var(--gris);font-size:14px;vertical-align:bottom}
+tbody tr:first-child td{font-weight:700}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+svg{display:block;width:100%;height:auto;margin-bottom:10px}
+svg text{font:12px "Trebuchet MS",Verdana,sans-serif;fill:var(--gris)}
+details{margin:8px 0 14px}
+summary{cursor:pointer}
+details .ligne:first-of-type{margin-top:10px}
+.regles{margin:28px 0 48px;border-top:1px solid var(--trait);padding-top:16px}
+.regles h2{margin:20px 0 6px;font-size:17px}
 [hidden]{display:none!important}
-@media(max-width:940px){.jeu,.villages{grid-template-columns:minmax(0,1fr)}canvas#carte{min-width:760px}#date{margin-left:0;width:100%}}
-@media print{header,.jeu,#cent,footer,.pagecarnet button,.titre button{display:none}body{background:#fff}section.bas{border:0}.pages{grid-template-columns:1fr 1fr}}
+@media(max-width:960px){.jeu{grid-template-columns:minmax(0,1fr);gap:20px}#carte{min-width:720px}header,main{padding-left:16px;padding-right:16px}}
 </style>
 </head>
 <body>
-<header><h1>Outbreak City</h1><p>De proche en proche</p><div id="date"></div></header>
+<header><h1>Outbreak City</h1><p>Choisis un virus, devine combien d'habitants il va infecter, puis regarde ce qui se passe.</p></header>
 <main>
 <div class="jeu">
   <div>
-    <div class="legende" id="legende"></div>
-    <div class="cadre" id="cadre"><canvas id="carte" role="img" aria-label="Plan du village. La rivière sépare la place, à gauche, et le quai, à droite. Un seul pont les relie."></canvas></div>
-    <div class="barre" id="film">
-      <button id="lecture">Pause</button><button id="pasSuivant" title="Avancer de 5 minutes">+ 5 min</button>
-      <input type="range" id="temps" min="0" value="0" step="1" aria-label="Heure de la journée"><span class="heure" id="heure"></span>
-      <label>Vitesse <select id="vitesse"><option value="0.5">lente</option><option value="1" selected>normale</option><option value="3">rapide</option></select></label>
+    <div class="cadre" id="cadre"><canvas id="carte" role="img"></canvas></div>
+    <ul class="legende" id="legende"></ul>
+    <div class="barre" id="film" hidden>
+      <button id="lecture">Pause</button>
+      <input type="range" id="temps" min="0" value="0" aria-label="Moment de la partie"><output id="moment"></output>
+      <label>Vitesse <select id="vitesse"><option value="0.4">lente</option><option value="1" selected>normale</option><option value="2.5">rapide</option></select></label>
     </div>
-    <div class="barre">
-      <label>Suivre l'habitant <select id="suivre"></select></label>
-      <button id="cas">Un nouveau cas</button><button id="epargne">Un contact sans transmission</button>
-      <label id="blocTrajets"><input type="checkbox" id="trajets"> Superposer les trajets des 2 essais</label>
-    </div>
-    <p class="note" id="aideTrajets" hidden><span class="pastille" style="background:var(--orange)"></span>Essai précédent <span class="pastille" style="background:var(--violet);margin-left:12px"></span>Dernier essai. Un disque plus grand signale plus d'habitants sur la case.</p>
+    <p id="suivi" hidden></p>
   </div>
-  <div>
-    <div class="fiche" id="decision"></div>
-    <div class="fiche" id="fiche"></div>
-  </div>
+  <div id="panneau"></div>
 </div>
 
-<section class="bas" id="semaine"><div class="titre"><h2>La semaine du village</h2></div><div id="courbe"></div></section>
-
-<section class="bas"><div class="titre"><h2>Carnet de terrain</h2><button id="imprimer">Imprimer le carnet</button></div>
-<p class="note" id="vide">Chaque essai ajoute une page. Tu peux la compléter avec tes mots.</p><div class="pages" id="pages"></div></section>
-
-<section class="bas" id="cent"><div class="titre"><h2>Est-ce le plan ou le hasard ?</h2><button id="lancer">Simuler 100 villages</button></div>
-<p>Une seule partie peut tromper. Ici, les 4 plans jouent la même semaine dans les mêmes 100 villages. Chaque barre compte les villages qui finissent avec ce nombre d'habitants infectés.</p>
-<p id="verdict" aria-live="polite"></p><div class="villages" id="villages"></div></section>
-
-<section class="bas"><h2>Règles du jeu</h2>
-<details><summary>Quand y a-t-il un contact ?</summary><p>2 habitants se rencontrent s'ils sont sur la même case au même moment, ou s'ils échangent leurs cases en se croisant. Une paire compte 1 seule fois par jour, même si elle reste ensemble longtemps. Le contact est noté au lieu de la 1ʳᵉ rencontre.</p></details>
-<details><summary>Un contact suffit-il pour être infecté ?</summary><p>Non. Le programme fait un tirage au sort pour chaque contact entre une personne contagieuse et une personne susceptible. Les nouveaux cas sont enregistrés le soir et deviennent contagieux le lendemain. La contagion dure 3 jours. Ensuite, la personne est immunisée jusqu'à la fin de la partie.</p></details>
-<details><summary>Qui va où ?</summary><p>Chaque habitant part de chez lui et visite 3 étals. Si le marché est réparti, les numéros pairs vont au quai et les numéros impairs à la place. Si le pont est fermé, chacun va au marché de sa rive. S'il n'y en a pas, il reste chez lui.</p></details>
-<details><summary>Changer le virus ou le village</summary>
-<div class="barre"><label>Chances de transmission par contact <select id="proba"><option value="0">0 %</option><option value="2">2 %</option><option value="5">5 %</option><option value="10">10 %</option><option value="100">100 %</option></select></label>
-<label>Village n° <input id="graine" type="number" min="1" max="9999" style="width:90px;padding:6px"></label><button id="nouveau">Recommencer au jour 1</button></div></details>
-<details><summary>Le navigateur calcule-t-il comme Python ?</summary><p>Python a joué des parties de référence. Le navigateur les rejoue et compare les états de tous les habitants.</p><button id="verifier">Comparer</button> <span id="preuve" aria-live="polite"></span></details>
-</section>
+<details class="regles"><summary>Les règles et les sources</summary>
+<h2>Une journée</h2>
+<p>Chaque habitant part de chez lui, visite 3 étals et rentre. 2 habitants se croisent s'ils sont sur la même case, ou s'ils passent face à face. Une paire compte 1 fois par jour.</p>
+<h2>Un contact proche</h2>
+<p>Croiser quelqu'un dans la rue est moins risqué que lui parler. Le jeu répartit donc les k contacts proches sur tous les croisements de la journée. Un tirage au sort décide ensuite si le virus passe.</p>
+<h2>La maladie</h2>
+<p>Après l'infection, le virus incube. Quand les symptômes arrivent, le malade reste souvent chez lui. À la fin, il guérit et il est immunisé, ou il meurt. Un mort ne bouge plus.</p>
+<h2>Les chiffres</h2>
+<p>Le R₀, l'incubation et la mortalité viennent d'études. Nous avons choisi β, k et S pour retrouver ces R₀ dans le village. La variole reste contagieuse 3 à 4 semaines. Le jeu garde les 14 jours les plus contagieux. Ce jeu ne prévoit aucune épidémie réelle.</p>
+<p>Sources : <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9832936">COVID-19, R₀ et incubation</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/33007452">COVID-19, mortalité</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4169819/">grippe, R₀</a>, <a href="https://www.cdc.gov/flu/about/keyfacts.htm">grippe, durées</a>, <a href="https://www.cdc.gov/flu/about/burden/past-seasons.html">grippe, mortalité</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/11742399/">variole, R₀</a>, <a href="https://www.cdc.gov/smallpox/clinicians/clinical-disease.html">variole, incubation et mortalité</a>, <a href="https://www.cdc.gov/smallpox/signs-symptoms/index.html">variole, durée</a>.</p>
+<h2>Python et le navigateur</h2>
+<p>Le jeu refait les calculs du notebook. Ce bouton vérifie que les résultats sont les mêmes.</p>
+<button id="verifier">Comparer avec Python</button> <span id="preuve" aria-live="polite"></span>
+</details>
 </main>
-<footer>Virus et chiffres fictifs. Ce jeu montre comment une règle de rencontre agit sur une épidémie. Il ne prévoit aucune épidémie réelle.</footer>
 
 <script>/* MOTEUR */</script>
 <script>
@@ -113,370 +101,296 @@ const R = /* DONNEES */;
 const M = creerMoteur(R), PAS = R.pas, U = 3, T = 16 * U;
 const $ = id => document.getElementById(id);
 const toile = $("carte"), ctx = toile.getContext("2d");
-toile.width = M.L * T; toile.height = M.H * T;
-const COULEURS = { S: "#1b7a48", I: "#c2331f", R: "#2557b8" };
-const groupe = e => e === 0 ? "S" : e > 0 ? "I" : "R";
-const compte = (etats, g) => etats.filter(e => groupe(e) === g).length;
-const s = (n, mot, pluriel = mot + "s") => `${n} ${n > 1 ? pluriel : mot}`;
-const heure = pas => { const m = 480 + Math.round(pas) * 5; return `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")}`; };
-const duree = m => m < 60 ? `${m} minutes` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")}`;
-const nomPlan = p => `${p.reparti ? "Place et quai" : "Tout sur la place"}, pont ${p.pont ? "ouvert" : "fermé"}`;
-const OU = { maison: "à la maison", chemin: "sur un chemin", place: "sur la place", quai: "sur le quai", pont: "sur le pont" };
+const SECONDES = { 1: 20, 7: 35, 14: 45, 30: 60 };
+const ETATS = {
+  sain: ["#1b7a3d", "sain", "sains"], incubation: ["#e0a800", "en incubation", "en incubation"],
+  contagieux: ["#e06a10", "contagieux sans symptômes", "contagieux sans symptômes"], malade: ["#c2331f", "malade", "malades"],
+  "guéri": ["#2b62b8", "guéri", "guéris"], mort: ["#1f2421", "mort", "morts"],
+};
+const REGLAGES = [
+  ["beta", "β", "Transmission par contact (%)", 0, 100, .5], ["k", "k", "Contacts proches par jour", 0, 20, .5],
+  ["D", "D", "Jours contagieux", 1, 30, 1], ["I", "I", "Incubation (jours)", 0, 21, 1],
+  ["P", "P", "Jours contagieux sans symptômes", 0, 21, 1], ["S", "S", "Gravité : contacts perdus (%)", 0, 100, 5],
+  ["M", "M", "Mortalité (%)", 0, 100, .1], ["J", "J", "Jours contagieux après la mort", 0, 10, 1],
+];
+const nb = (n, d = 1) => n.toLocaleString("fr-FR", { maximumFractionDigits: d });
+const jours = n => n === 1 ? "1 jour" : n === 7 ? "1 semaine" : n === 14 ? "2 semaines" : "1 mois";
+const auHasard = () => 1 + Math.floor(Math.random() * 9999);
 
-const jeu = { graine: R.graine, proba: R.proba, plan: { reparti: false, pont: true }, suivi: null, lecture: false };
-let precedente = null; // Courbe de la semaine terminée juste avant.
-let pages = [];
-try { pages = JSON.parse(localStorage.getItem("outbreak-carnet")) || []; } catch { pages = []; }
-const garder = () => { try { localStorage.setItem("outbreak-carnet", JSON.stringify(pages)); } catch { /* Le carnet reste utilisable sans sauvegarde. */ } };
+const jeu = { phase: "choix", lieu: "Village", nomVirus: "COVID-19 (2020)", duree: 14, reparti: false, pont: true, hasard: R.hasard, t: 0, lecture: false, suivi: null, avant: null };
+const prendreVirus = () => { jeu.virus = { ...R.virus[jeu.nomVirus] }; };
+prendreVirus(); jeu.k = M.LIEUX[jeu.lieu].k;
 
-/* ---- Décor ---- */
 let decor, cleDecor = "";
-function dessinerDecor(plan) {
-  cleDecor = JSON.stringify(plan);
+function dessinerDecor() {
+  const cle = [jeu.lieu, jeu.reparti, jeu.pont].join(); if (cle === cleDecor) return; cleDecor = cle;
+  const { carte, L, H, etals, repartis } = M.LIEUX[jeu.lieu], actifs = jeu.reparti ? repartis : etals;
+  toile.width = L * T; toile.height = H * T;
+  toile.setAttribute("aria-label", `Plan : ${jeu.lieu}. Une rivière sépare la place, à gauche, et le quai, à droite.`);
   decor = document.createElement("canvas"); decor.width = toile.width; decor.height = toile.height;
-  const d = decor.getContext("2d");
-  const r = (x, y, l, h, c) => { d.fillStyle = c; d.fillRect(x * U, y * U, l * U, h * U); };
-  const carte = R.carte, sable = "#ead8ae";
-  carte.forEach((ligne, y) => [...ligne].forEach((c, x) => {
-    const X = x * 16, Y = y * 16, n = M.tirage(7, x, y);
+  const d = decor.getContext("2d"), r = (x, y, l, h, c) => { d.fillStyle = c; d.fillRect(x * U, y * U, l * U, h * U); };
+  const eau = c => c === "~" || c === "=" || c === undefined;
+  const chaque = f => carte.forEach((ligne, y) => [...ligne].forEach((c, x) => f(c, x, y, x * 16, y * 16)));
+  chaque((c, x, y, X, Y) => {
+    const n = M.tirage(7, x, y), sol = c === "E" ? carte[y + 1][x] : c;
     if (c === "~") {
-      r(X, Y, 16, 16, "#67b2cf");
-      r(X + n % 9, Y + 3 + n % 5, 5, 1, "#a5d6e6"); r(X + (n >> 4) % 10, Y + 11, 4, 1, "#a5d6e6");
-      if (carte[y][x - 1] !== "~" && carte[y][x - 1] !== "=") r(X, Y, 2, 16, "#3f86a3");
-      if (carte[y][x + 1] !== "~" && carte[y][x + 1] !== "=") r(X + 14, Y, 2, 16, "#3f86a3");
+      r(X, Y, 16, 16, "#67b2cf"); r(X + n % 9, Y + 3 + n % 5, 5, 1, "#a5d6e6"); r(X + (n >> 4) % 10, Y + 11, 4, 1, "#a5d6e6");
+      if (!eau(carte[y][x - 1])) r(X, Y, 2, 16, "#3f86a3");
+      if (!eau(carte[y][x + 1])) r(X + 14, Y, 2, 16, "#3f86a3");
     } else if (c === "=") {
       r(X, Y, 16, 16, "#a8743f"); for (let i = 0; i < 16; i += 4) r(X + i, Y, 1, 16, "#7d5229");
       r(X, Y, 16, 2, "#5d3b1c"); r(X, Y + 14, 16, 2, "#5d3b1c");
-    } else if (c === "P" || (c === "E" && x < 20)) {
-      r(X, Y, 16, 16, "#dcd3c2"); r(X, Y, 16, 1, "#c4b9a4"); r(X, Y + 8, 16, 1, "#c4b9a4");
-      r(X + 4, Y, 1, 8, "#c4b9a4"); r(X + 12, Y + 8, 1, 8, "#c4b9a4");
-    } else if (c === "Q" || c === "E") {
+    } else if (sol === "P") {
+      r(X, Y, 16, 16, "#dcd3c2"); r(X, Y, 16, 1, "#c4b9a4"); r(X, Y + 8, 16, 1, "#c4b9a4"); r(X + 4, Y, 1, 8, "#c4b9a4"); r(X + 12, Y + 8, 1, 8, "#c4b9a4");
+    } else if (sol === "Q") {
       r(X, Y, 16, 16, "#cda56f"); for (let i = 0; i < 16; i += 4) r(X, Y + i, 16, 1, "#b08850");
     } else if (c === "-") {
-      r(X, Y, 16, 16, sable); r(X + n % 13, Y + (n >> 3) % 13, 2, 1, "#d2bc8a");
+      const ville = jeu.lieu === "Ville";
+      r(X, Y, 16, 16, ville ? "#b9bcbd" : "#ead8ae"); r(X + n % 13, Y + (n >> 3) % 13, 2, 1, ville ? "#a3a7a8" : "#d2bc8a");
     } else {
-      r(X, Y, 16, 16, "#a7c48a");
-      r(X + n % 13, Y + (n >> 3) % 12, 1, 2, "#8bab6d"); r(X + (n >> 5) % 13, Y + (n >> 2) % 12, 1, 2, "#8bab6d");
+      r(X, Y, 16, 16, "#a7c48a"); r(X + n % 13, Y + (n >> 3) % 12, 1, 2, "#8bab6d"); r(X + (n >> 5) % 13, Y + (n >> 2) % 12, 1, 2, "#8bab6d");
     }
-  }));
-  const actifs = (plan.reparti ? R.etalsRepartis : R.etals).map(c => c.join());
-  carte.forEach((ligne, y) => [...ligne].forEach((c, x) => {
-    const X = x * 16, Y = y * 16;
+  });
+  chaque((c, x, y, X, Y) => {
     if (c === "T") {
       r(X + 6, Y + 10, 4, 5, "#7a5230"); r(X + 2, Y + 1, 12, 9, "#5b8a4c"); r(X + 4, Y - 1, 8, 12, "#5b8a4c"); r(X + 4, Y + 1, 4, 3, "#7aa968");
+    } else if (c === "M" && carte[y - 2]?.[x] === "#") {
+      const g = X - 16, h = Y - 32, mur = ["#d9b08c", "#c98b6b", "#cfc4b2", "#b7c3c9"][(x + y) % 4];
+      r(g + 1, h + 3, 30, 44, mur); r(g, h, 32, 4, "#5a5550"); r(g + 1, h + 45, 30, 2, "#8a8178");
+      for (let e = 0; e < 3; e++) for (const f of e < 2 ? [4, 13, 22] : [4]) { r(g + f, h + 8 + e * 12, 6, 7, "#4f7389"); r(g + f, h + 8 + e * 12, 6, 1, "#eef3f5"); }
+      r(X + 3, Y + 2, 9, 13, "#4b3528"); r(X + 10, Y + 8, 1, 1, "#f4c430");
     } else if (c === "M") {
       const toit = ["#b5573c", "#8b5e83", "#4e7291", "#a8772f"][(x + y) % 4], g = X - 16, h = Y - 16;
       r(g + 1, h + 12, 30, 19, "#f3e7cf"); r(g + 1, h + 29, 30, 2, "#cdbb97");
       for (let i = 0; i < 6; i++) r(g + 5 - i, h + 1 + i * 2, 22 + 2 * i, 2, toit);
-      r(g, h + 12, 32, 2, "#5f3a2a");
-      r(g + 5, h + 18, 7, 7, "#5a7f96"); r(g + 8, h + 18, 1, 7, "#f3e7cf"); r(g + 5, h + 21, 7, 1, "#f3e7cf");
+      r(g, h + 12, 32, 2, "#5f3a2a"); r(g + 5, h + 18, 7, 7, "#5a7f96"); r(g + 8, h + 18, 1, 7, "#f3e7cf"); r(g + 5, h + 21, 7, 1, "#f3e7cf");
       r(X + 4, Y + 1, 8, 14, "#5f3a2a"); r(X + 10, Y + 8, 1, 1, "#f4c430");
+    } else if (c === "E" && actifs.includes((y + 1) * L + x)) {
+      r(X + 1, Y + 8, 14, 7, "#8a5a33");
+      for (let i = 0; i < 4; i++) r(X + 2 + i * 3, Y + 6, 2, 3, ["#d8422f", "#e9a43c", "#6d9b3a", "#8d5fa8"][(i + x) % 4]);
+      for (let i = 0; i < 8; i++) r(X + i * 2, Y - 3, 2, 7, i % 2 ? "#fff8ea" : carte[y + 1][x] === "P" ? "#c8553d" : "#2f7f8f");
+      r(X, Y + 4, 1, 10, "#5d3b1c"); r(X + 15, Y + 4, 1, 10, "#5d3b1c");
     } else if (c === "E") {
-      if (actifs.includes(`${x},${y + 1}`)) {
-        r(X + 1, Y + 8, 14, 7, "#8a5a33");
-        for (let i = 0; i < 4; i++) { r(X + 2 + i * 3, Y + 6, 2, 3, ["#d8422f", "#e9a43c", "#6d9b3a", "#8d5fa8"][(i + x) % 4]); }
-        for (let i = 0; i < 8; i++) r(X + i * 2, Y - 3, 2, 7, i % 2 ? "#fff8ea" : x < 20 ? "#c8553d" : "#2f7f8f");
-        r(X, Y + 4, 1, 10, "#5d3b1c"); r(X + 15, Y + 4, 1, 10, "#5d3b1c");
-      } else { r(X + 2, Y + 10, 12, 1, "#a08d6a"); r(X + 2, Y + 10, 1, 5, "#a08d6a"); r(X + 13, Y + 10, 1, 5, "#a08d6a"); }
-    } else if (c === "=" && !plan.pont && (carte[y][x - 1] !== "=" || carte[y][x + 1] !== "=")) {
+      r(X + 2, Y + 10, 12, 1, "#a08d6a"); r(X + 2, Y + 10, 1, 5, "#a08d6a"); r(X + 13, Y + 10, 1, 5, "#a08d6a");
+    } else if (c === "=" && !jeu.pont && (carte[y][x - 1] !== "=" || carte[y][x + 1] !== "=")) {
       for (let i = 0; i < 4; i++) r(X + 5, Y + i * 4, 6, 4, i % 2 ? "#fff" : "#c2331f");
     }
-  }));
-  d.font = `600 ${7 * U}px "Segoe UI",sans-serif`; d.textAlign = "center";
-  for (const [texte, x, y] of [["Place", 12.5, 11.65], ["Quai", 26, 11.65], ["Pont", 22, 7.7]]) {
-    d.lineWidth = 9; d.strokeStyle = "rgba(255,253,246,.9)"; d.strokeText(texte, x * T, y * T); d.fillStyle = "#22303a"; d.fillText(texte, x * T, y * T);
-  }
+  });
 }
 
-/* ---- Personnages ---- */
 const PEAU = ["#f0c8a0", "#d9a070", "#a86f45", "#7a4b2c"], CHEVEUX = ["#3a2618", "#7a4a22", "#1f1c1c", "#b9822f", "#8a8a8a"];
-function personnage(X, Y, h, etat, bouge, t, halo) {
-  // X et Y donnent le milieu des pieds, en pixels de la toile.
-  const r = (x, y, l, k, c) => { ctx.fillStyle = c; ctx.fillRect(Math.round(X + (x - 5) * U), Math.round(Y + (y - 15) * U), l * U, k * U); };
-  const g = groupe(etat), pasJambe = bouge && Math.floor(t * 4 + h) % 2;
-  if (halo) { ctx.strokeStyle = halo; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(X, Y - U, 8 * U, 4 * U, 0, 0, 7); ctx.stroke(); }
+function personnage(c, X, Y, h, situation, marche, t) {
+  const r = (x, y, l, k, couleur) => { c.fillStyle = couleur; c.fillRect(Math.round(X + (x - 5) * U), Math.round(Y + (y - 15) * U), l * U, k * U); };
+  const jambe = marche && Math.floor(t / 2 + h) % 2;
+  if (situation === "mort") {
+    r(-1, 3, 12, 9, "#1f2421"); r(1, 11, 8, 4, "#1f2421");
+    r(0, 4, 10, 7, "#fff"); r(2, 11, 6, 3, "#fff");
+    r(2, 6, 2, 3, "#1f2421"); r(6, 6, 2, 3, "#1f2421"); r(4, 9, 1, 1, "#1f2421"); r(5, 9, 1, 1, "#1f2421");
+    r(3, 12, 1, 2, "#1f2421"); r(6, 12, 1, 2, "#1f2421"); return;
+  }
   r(1, 14, 8, 1, "rgba(30,40,40,.25)");
-  r(2, 12, 2, pasJambe ? 2 : 3, "#2c3640"); r(6, 12, 2, bouge && !pasJambe ? 2 : 3, "#2c3640");
-  r(0, 5, 10, 8, "#fffdf6"); r(1, 6, 8, 6, COULEURS[g]);
+  r(2, 12, 2, jambe ? 2 : 3, "#2c3640"); r(6, 12, 2, marche && !jambe ? 2 : 3, "#2c3640");
+  r(0, 5, 10, 8, "#fff"); r(1, 6, 8, 6, ETATS[situation][0]);
   r(2, 0, 6, 6, PEAU[h % 4]); r(1, -1, 8, 2, CHEVEUX[h % 5]); r(1, 0, 1, 3, CHEVEUX[h % 5]); r(8, 0, 1, 3, CHEVEUX[h % 5]);
   r(3, 3, 1, 1, "#22303a"); r(6, 3, 1, 1, "#22303a");
-  if (g === "S") r(4, 8, 2, 2, "#fff");
-  else if (g === "I") for (const [x, y] of [[3, 7], [6, 7], [4, 8], [5, 8], [4, 9], [5, 9], [3, 10], [6, 10]]) r(x, y, 1, 1, "#fff");
-  else { r(3, 7, 4, 1, "#fff"); r(3, 10, 4, 1, "#fff"); r(3, 8, 1, 2, "#fff"); r(6, 8, 1, 2, "#fff"); }
+  const signe = { incubation: ["0110", "0110"], contagieux: ["1001", "0110", "1001"], malade: ["1001", "0110", "0110", "1001"], "guéri": ["0110", "1111", "0110"] }[situation];
+  if (signe) signe.forEach((ligne, y) => [...ligne].forEach((p, x) => { if (p === "1") r(3 + x, 7 + y, 1, 1, "#fff"); }));
 }
 
-// Écarte à l'écran les habitants d'une même case. Le calcul des contacts n'utilise jamais ces écarts.
-const ECARTS = [[-4, -3], [4, -3], [-4, 2], [4, 2], [0, 0], [-7, 0], [7, 0], [0, 4], [0, -5]];
-function calculerEcarts(trajets) {
-  return trajets[0].map((_, pas) => {
-    const cases = new Map(); trajets.forEach((t, h) => cases.set(t[pas], [...(cases.get(t[pas]) || []), h]));
-    const e = []; for (const liste of cases.values()) liste.forEach((h, i) => e[h] = liste.length === 1 ? [0, 0] : ECARTS[i % ECARTS.length]);
-    return e;
+const DECALAGES = [[-4, -3], [4, -3], [-4, 2], [4, 2], [0, 0], [-7, 0], [7, 0], [0, 4], [0, -5]];
+const DEVANT = [[4, 1], [-5, 1], [-14, 1], [-1, 7], [-10, 7], [8, 7]];
+const vues = new Map();
+function vue(j) {
+  if (vues.has(j)) return vues.get(j);
+  const jour = jeu.journal?.[j], { population, maisons } = M.LIEUX[jeu.lieu];
+  const chezSoi = h => Array(PAS + 1).fill(M.maison(jeu.lieu, h));
+  const trajets = jour ? M.trajets(jeu.lieu, j + 1, jeu.reparti, jeu.pont).map((t, h) => jour.chezEux.has(h) ? chezSoi(h) : t)
+                       : Array.from({ length: population }, (_, h) => chezSoi(h));
+  const decalages = trajets[0].map((_, pas) => {
+    const cases = new Map(), resultat = [];
+    trajets.forEach((t, h) => cases.has(t[pas]) ? cases.get(t[pas]).push(h) : cases.set(t[pas], [h]));
+    for (const [c, groupe] of cases) groupe.forEach((h, i) => resultat[h] = maisons.includes(c) ? DEVANT[i % 6] : groupe.length === 1 ? [0, 0] : DECALAGES[i % 9]);
+    return resultat;
   });
+  vues.set(j, { trajets, decalages });
+  return vues.get(j);
 }
-const centre = c => [(c % M.L + .5) * T, (Math.floor(c / M.L) + .9) * T];
-function position(h, pas) {
-  const t = jeu.vue.trajets[h], i = Math.floor(pas), j = Math.min(i + 1, PAS), f = pas - i;
-  const [[x1, y1], [x2, y2]] = [centre(t[i]), centre(t[j])], [e1, e2] = [jeu.ecarts[i][h], jeu.ecarts[j][h]];
-  return [x1 + (x2 - x1) * f + (e1[0] + (e2[0] - e1[0]) * f) * U, y1 + (y2 - y1) * f + (e1[1] + (e2[1] - e1[1]) * f) * U, t[i] !== t[j]];
+function moment() {
+  const j = Math.min(Math.floor(jeu.t / PAS), jeu.duree - 1);
+  return { j, pas: jeu.t - j * PAS };
 }
-
-const aRisque = c => { const [a, b] = [jeu.matin[c.a], jeu.matin[c.b]]; return (a > 0 && b === 0) || (b > 0 && a === 0); };
+function position(h) {
+  const { j, pas } = moment(), v = vue(j), L = M.LIEUX[jeu.lieu].L, i = Math.floor(pas), s = Math.min(i + 1, PAS), f = pas - i;
+  const [a, b] = [v.trajets[h][i], v.trajets[h][s]], [d, e] = [v.decalages[i][h], v.decalages[s][h]];
+  const entre = (x, y) => x + (y - x) * f;
+  return [(entre(a % L, b % L) + .5) * T + entre(d[0], e[0]) * U, (entre(Math.floor(a / L), Math.floor(b / L)) + .9) * T + entre(d[1], e[1]) * U, a !== b];
+}
+function situations() {
+  if (jeu.phase === "choix") return Array(M.LIEUX[jeu.lieu].population).fill("sain");
+  const { j, pas } = moment(), jour = jeu.journal[j], liste = pas >= PAS ? jour.soir : jour.matin;
+  return liste.map((n, h) => M.etat(n < 0 && jour.nouveaux.get(h) <= pas ? 0 : n, h, jeu.virus, jeu.hasard));
+}
+const rythme = () => jeu.duree * PAS / SECONDES[jeu.duree];
 
 function dessiner() {
-  if (cleDecor !== JSON.stringify(jeu.plan)) dessinerDecor(jeu.plan);
-  ctx.imageSmoothingEnabled = false; ctx.drawImage(decor, 0, 0);
-  const soir = jeu.phase === "soir", film = jeu.phase === "film";
-  const etats = soir && jeu.pas >= PAS ? jeu.res.etats : jeu.matin;
-  const paire = essaisComparables();
-  if (soir && $("trajets").checked && paire) {
-    paire.forEach((p, i) => p.passages.forEach((n, c) => {
-      if (!n) return; const [x, y] = [(c % M.L + .5) * T, (Math.floor(c / M.L) + .5) * T];
-      ctx.fillStyle = i ? "rgba(107,63,160,.88)" : "rgba(217,115,13,.9)"; ctx.beginPath();
-      ctx.arc(x, y, 5 + 17 * Math.sqrt(n / R.population), i ? -Math.PI / 2 : Math.PI / 2, i ? Math.PI / 2 : Math.PI * 1.5); ctx.fill();
-    })); return;
-  }
-  const f = jeu.suivi;
-  if (f !== null && jeu.res) {
-    const t = jeu.vue.trajets[f], fin = Math.floor(jeu.pas);
-    ctx.lineJoin = ctx.lineCap = "round";
-    for (const [l, c] of [[13, "#22303a"], [7, "#f4c430"]]) {
-      ctx.lineWidth = l; ctx.strokeStyle = c; ctx.beginPath();
-      for (let i = 0; i <= fin; i++) { const x = (t[i] % M.L + .5) * T, y = (Math.floor(t[i] / M.L) + .6) * T; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke();
+  dessinerDecor(); ctx.imageSmoothingEnabled = false; ctx.drawImage(decor, 0, 0);
+  const etats = situations(), gens = etats.map((e, h) => [h, ...position(h)]);
+  gens.sort((a, b) => (etats[a[0]] === "mort") - (etats[b[0]] === "mort") || a[2] - b[2]);
+  for (const [h, x, y, marche] of gens) personnage(ctx, x, y, h, etats[h], marche, jeu.t);
+  if (jeu.phase !== "choix") {
+    const { j, pas } = moment();
+    for (const [h, quand] of jeu.journal[j].nouveaux) {
+      const age = (pas - quand) / rythme(); if (age < 0 || age > .9) continue;
+      const [x, y] = position(h); ctx.strokeStyle = `rgba(194,51,31,${1 - age})`; ctx.lineWidth = 7;
+      ctx.beginPath(); ctx.arc(x, y - 20, 24 + age * 40, 0, 7); ctx.stroke();
     }
   }
-  const liste = jeu.matin.map((_, h) => [h, ...position(h, jeu.pas)]).sort((a, b) => a[2] - b[2]);
-  for (const [h, x, y, bouge] of liste) {
-    const halo = h === f ? "#f4c430" : soir && jeu.pas >= PAS && jeu.res.nouveaux.has(h) ? "#c2331f" : null;
-    personnage(x, y, h, etats[h], bouge && film, jeu.pas, halo);
+  if (jeu.suivi !== null) {
+    const [x, y] = position(jeu.suivi); ctx.fillStyle = "#1f2421";
+    ctx.beginPath(); ctx.moveTo(x - 14, y - 78); ctx.lineTo(x + 14, y - 78); ctx.lineTo(x, y - 58); ctx.fill();
   }
-  if (jeu.res) for (const c of jeu.res.contacts) {
-    const age = jeu.pas - c.pas; if (!aRisque(c) || age < 0 || age > 5 || (soir && jeu.pas >= PAS)) continue;
-    const [x, y] = [(c.lieu % M.L + .5) * T, (Math.floor(c.lieu / M.L) + .4) * T];
-    ctx.strokeStyle = `rgba(194,51,31,${1 - age / 6})`; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(x, y, 16 + age * 7, 0, 7); ctx.stroke();
-  }
-  if (f !== null) {
-    if (jeu.res) for (const c of jeu.res.contacts) if ((c.a === f || c.b === f) && aRisque(c) && c.pas <= jeu.pas) {
-      const x = (c.lieu % M.L + .5) * T, y = (Math.floor(c.lieu / M.L) + .2) * T;
-      ctx.fillStyle = "#c2331f"; ctx.strokeStyle = "#fff"; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(x, y, 15, 0, 7); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = "#fff"; ctx.font = "700 22px sans-serif"; ctx.textAlign = "center"; ctx.fillText("!", x, y + 8);
-    }
-    const [x, y] = position(f, jeu.pas); ctx.font = "700 24px 'Segoe UI',sans-serif"; ctx.textAlign = "center";
-    ctx.fillStyle = "#22303a"; ctx.fillRect(x - 27, y - 88, 54, 30); ctx.fillStyle = "#fff"; ctx.fillText(`n° ${f}`, x, y - 65);
-  }
+  legende(etats); suivi(etats);
 }
-
-/* ---- Déroulement ---- */
-function recommencer() {
-  jeu.jour = 1; jeu.matin = M.premierMatin(jeu.graine); jeu.courbe = [compte(jeu.matin, "I")]; jeu.suivi = jeu.matin.findIndex(e => e > 0);
-  $("proba").value = jeu.proba; $("graine").value = jeu.graine; auMatin();
-}
-function auMatin() {
-  jeu.phase = "matin"; jeu.res = null; jeu.pas = 0; jeu.lecture = false; jeu.prevu = null; $("trajets").checked = false;
-  // Au matin, tout le monde est chez soi.
-  jeu.vue = { trajets: jeu.matin.map((_, h) => Array(PAS + 1).fill(M.maison(h))) }; jeu.ecarts = calculerEcarts(jeu.vue.trajets);
-  afficher();
-}
-function jouer() {
-  jeu.res = jeu.vue = M.journee(jeu.matin, jeu.jour, jeu.graine, jeu.plan, jeu.proba);
-  jeu.ecarts = calculerEcarts(jeu.res.trajets); jeu.phase = "film"; jeu.pas = 0; jeu.lecture = true; afficher();
-  $("cadre").scrollIntoView({ block: "nearest" });
-}
-function auSoir() {
-  jeu.phase = "soir"; jeu.pas = PAS; jeu.lecture = false;
-  const b = M.bilan(jeu.res), avant = essaisDuMatin().at(-1);
-  jeu.correct = avant ? jeu.prevu === (b.total < avant.bilan.total * .95 ? 0 : b.total > avant.bilan.total * 1.05 ? 2 : 1)
-                      : jeu.prevu === (b.nouveaux === 0 ? 0 : b.nouveaux < 3 ? 1 : 2);
-  const passages = Array(M.L * M.H).fill(0);
-  jeu.res.trajets.forEach(t => new Set(t).forEach(c => passages[c]++));
-  const page = { graine: jeu.graine, proba: jeu.proba, jour: jeu.jour, matin: jeu.matin.join(), plan: { ...jeu.plan }, bilan: b, passages,
-    prevu: `${avant ? "Rencontres" : "Nouveaux cas"} : ${reponses(avant)[jeu.prevu].toLowerCase()}`, correct: jeu.correct, note: "" };
-  pages.push(page); dessiner();
-  const petit = document.createElement("canvas"); petit.width = toile.width / 3; petit.height = toile.height / 3;
-  petit.getContext("2d").drawImage(toile, 0, 0, petit.width, petit.height); page.image = petit.toDataURL("image/jpeg", .75);
-  garder(); afficher();
-}
-function jourSuivant() {
-  jeu.matin = jeu.res.etats; jeu.courbe.push(compte(jeu.matin, "I"));
-  if (jeu.jour === R.jours) { jeu.phase = "fin"; jeu.res = null; afficher(); return; }
-  jeu.jour++; auMatin();
-}
-const essaisDuMatin = () => pages.filter(p => p.graine === jeu.graine && p.proba === jeu.proba && p.jour === jeu.jour && p.matin === jeu.matin.join());
-const essaisComparables = () => { const e = essaisDuMatin(); return e.length > 1 ? e.slice(-2) : null; };
-const reponses = avant => avant ? ["Moins", "À peu près autant", "Plus"] : ["Aucun", "1 ou 2", "3 ou plus"];
-
-/* ---- Affichage ---- */
-const radios = (nom, titre, options, choisi) => `<fieldset><legend>${titre}</legend><div class="choix">${options.map((o, i) =>
-  `<label><input type="radio" name="${nom}" value="${i}" ${i === choisi ? "checked" : ""}>${o}</label>`).join("")}</div></fieldset>`;
-const LIGNES = [["maison", "À la maison"], ["chemin", "Sur les chemins"], ["place", "Sur la place"], ["quai", "Sur le quai"], ["pont", "Sur le pont"]];
-function tableau(essais) {
-  const ligne = (titre, f, classe = "") => `<tr class="${classe}"><td>${titre}</td>${essais.map(e => `<td>${f(e.bilan)}</td>`).join("")}</tr>`;
-  const couleurs = essais.length > 1 ? ["orange", "violet"] : ["encre"];
-  return `<table><thead><tr><th>Rencontres</th>${essais.map((e, i) => `<th><span class="pastille" style="background:var(--${couleurs[i]})"></span>${e.plan.reparti ? "Place et quai" : "Place"}<br>pont ${e.plan.pont ? "ouvert" : "fermé"}</th>`).join("")}</tr></thead><tbody>
-  ${LIGNES.map(([l, t]) => ligne(t, b => b.lieux[l])).join("")}${ligne("Dans tout le village", b => b.total, "somme")}
-  ${ligne("Habitants passés par le pont", b => b.pont)}${ligne("Habitants au marché", b => b.marche)}${ligne("Nouveaux cas", b => b.nouveaux, "somme")}</tbody></table>`;
-}
-function afficher() {
-  const soir = jeu.phase === "soir", etats = soir ? jeu.res.etats : jeu.matin, avant = essaisDuMatin().at(-1);
-  $("date").textContent = jeu.phase === "fin" ? "Fin de la semaine" : `Jour ${jeu.jour} sur ${R.jours} · Village n° ${jeu.graine}`;
-  $("legende").innerHTML = [["S", "•", "susceptible"], ["I", "×", "contagieux"], ["R", "○", "immunisé"]].map(([g, m, nom]) => {
-    const n = compte(etats, g); return `<span><i style="background:${COULEURS[g]}">${m}</i><b>${n}</b> ${nom}${n > 1 && g !== "I" ? "s" : ""}</span>`; }).join("");
-  const D = $("decision");
-  if (jeu.phase === "matin") {
-    D.innerHTML = `<h2>Matin du jour ${jeu.jour}</h2>${avant ? `<p class="note">Même matin, mêmes tirages. Change le plan et compare.</p>` : `<p class="note">Tout le village va au marché. Où installes-tu les 6 étals ?</p>`}
-      ${radios("marche", "Le marché", ["Tout sur la place", "Moitié place, moitié quai"], +jeu.plan.reparti)}
-      ${radios("pont", "Le pont", ["Ouvert", "Fermé"], +!jeu.plan.pont)}
-      ${radios("prevu", avant ? "Ton hypothèse : par rapport au dernier essai, il y aura…" : "Ton hypothèse : combien de nouveaux cas ce soir ?", reponses(avant).map(r => avant ? (r === "À peu près autant" ? r : r + " de rencontres") : r), jeu.prevu)}
-      <button class="fort" id="go" ${jeu.prevu === null ? "disabled" : ""}>Jouer le jour ${jeu.jour}</button>${jeu.prevu === null ? `<p class="note" id="indice">Choisis d'abord une hypothèse.</p>` : ""}`;
-    D.querySelectorAll("input").forEach(i => i.onchange = () => {
-      const v = +i.value;
-      if (i.name === "marche") jeu.plan = { ...jeu.plan, reparti: v === 1 };
-      if (i.name === "pont") jeu.plan = { ...jeu.plan, pont: v === 0 };
-      if (i.name === "prevu") { jeu.prevu = v; $("go").disabled = false; $("indice")?.remove(); }
-      dessiner();
-    });
-    $("go").onclick = jouer;
-  } else if (jeu.phase === "film") {
-    D.innerHTML = `<h2>Jour ${jeu.jour} en cours</h2><p>${nomPlan(jeu.plan)}.</p><p>Un cercle rouge signale un contact à risque. Mets sur pause et clique sur un habitant pour le suivre.</p><div class="actions"><button id="passer">Aller au soir</button></div>`;
-    $("passer").onclick = auSoir;
-  } else if (soir) {
-    const essais = essaisComparables() || essaisDuMatin().slice(-1), b = essais.at(-1).bilan;
-    D.innerHTML = `<h2>${b.nouveaux ? s(b.nouveaux, "nouveau cas", "nouveaux cas") : "Aucun nouveau cas"}</h2>
-      <p>Chaque habitant a croisé ${(2 * b.total / R.population).toFixed(1).replace(".", ",")} personnes en moyenne.</p>
-      <p><b>Hypothèse ${jeu.correct ? "confirmée" : "démentie"}.</b> ${essais.at(-1).prevu}.</p>${tableau(essais)}
-      <div class="actions"><button class="fort" id="retour">Revenir au matin et changer le plan</button><button id="suite">${jeu.jour < R.jours ? `Garder ce plan et passer au jour ${jeu.jour + 1}` : "Voir le bilan de la semaine"}</button></div>`;
-    $("retour").onclick = auMatin; $("suite").onclick = jourSuivant;
-  } else {
-    const total = R.population - compte(jeu.matin, "S");
-    D.innerHTML = `<h2>Bilan de la semaine</h2><p><b>${total} habitants sur ${R.population}</b> ont été infectés depuis le début.</p>${precedente ? `<p>La semaine précédente dans ce village : ${precedente.total}.</p>` : ""}
-      <div class="actions"><button class="fort" id="meme">Rejouer la même semaine</button><button id="autre">Changer de village</button></div>`;
-    $("meme").onclick = () => { precedente = { courbe: jeu.courbe, total }; recommencer(); };
-    $("autre").onclick = () => { precedente = null; jeu.graine = jeu.graine % 9999 + 1; recommencer(); };
-  }
-  const bouge = jeu.phase === "film" || soir;
-  $("film").hidden = !bouge; $("cas").hidden = $("epargne").hidden = !soir;
-  $("blocTrajets").hidden = !(soir && essaisComparables()); $("aideTrajets").hidden = !(soir && $("trajets").checked);
-  temps(); fiche(); courbe(); carnet(); dessiner();
-}
-function temps() {
-  $("temps").value = Math.floor(jeu.pas); $("heure").textContent = heure(Math.floor(jeu.pas));
-  $("temps").setAttribute("aria-valuetext", heure(jeu.pas)); $("lecture").textContent = jeu.lecture ? "Pause" : jeu.phase === "soir" ? "Revoir" : "Lire";
-}
-let cleFiche = "";
-function fiche(forcer = true) {
-  const f = jeu.suivi; $("suivre").value = f ?? "";
-  if (f === null) { $("fiche").innerHTML = `<h3>Suivre un habitant</h3><p>Clique sur un personnage de la carte.</p>`; return; }
-  const soir = jeu.phase === "soir", vus = jeu.res ? jeu.res.contacts.filter(c => (c.a === f || c.b === f) && c.pas <= jeu.pas) : [];
-  const k = `${f}/${vus.length}/${jeu.phase}`; if (!forcer && k === cleFiche) return; cleFiche = k;
-  const autre = c => c.a === f ? c.b : c.a, risques = vus.filter(aRisque), e = jeu.matin[f];
-  let texte = `<h3>Habitant n° ${f}</h3><p>${{ S: "Susceptible", I: "Contagieux", R: "Immunisé" }[groupe(e)]} ${jeu.phase === "fin" ? "à la fin de la semaine" : "ce matin"}.</p>`;
-  if (jeu.res) {
-    const long = [...vus].sort((a, b) => b.fois - a.fois)[0];
-    texte += `<p><b>${s(vus.length, "personne croisée", "personnes croisées")}</b>${soir ? " aujourd'hui" : " jusqu'ici"}.</p>`;
-    if (soir && long) texte += `<p class="note">Il est resté le plus longtemps avec le n° ${autre(long)}, pendant ${duree(long.fois * 5)}. Cela compte pour 1 contact.</p>`;
-    if (risques.length) texte += `<p>${e > 0 ? "Il a pu transmettre le virus à :" : "Il a croisé une personne contagieuse :"}</p><ul class="contacts">${risques.map(c =>
-      `<li>n° ${autre(c)}, ${heure(c.pas)}, ${OU[M.nomLieu(c.lieu)]}${soir && e > 0 && jeu.res.nouveaux.has(autre(c)) ? " · <b>infecté ce soir</b>" : ""}</li>`).join("")}</ul>`;
-    if (soir && e === 0) texte += jeu.res.nouveaux.has(f)
-      ? `<p><b>Infecté ce soir.</b> ${risques.length > 1 ? "Plusieurs contacts sont possibles. Le carnet ne désigne personne." : "Ce contact a permis la transmission."}</p>`
-      : `<p><b>Toujours susceptible.</b> ${risques.length ? "Le contact rendait la transmission possible. Le tirage au sort l'a épargné." : "Il n'a croisé aucune personne contagieuse."}</p>`;
-    if (soir && e < 0) texte += `<p>Il est protégé, même s'il croise une personne contagieuse.</p>`;
-  }
-  $("fiche").innerHTML = texte;
-}
-function courbe() {
-  $("semaine").hidden = jeu.courbe.length < 2 && !precedente;
-  const X = j => 40 + j * 170, max = Math.max(5, ...jeu.courbe, ...(precedente ? precedente.courbe : [])), Y = n => 130 - 110 * n / max;
-  const trace = (c, coul, tiret) => `<polyline points="${c.map((n, j) => `${X(j)},${Y(n)}`).join(" ")}" fill="none" stroke="${coul}" stroke-width="3" ${tiret ? 'stroke-dasharray="6 5"' : ""}/>` + c.map((n, j) => `<circle cx="${X(j)}" cy="${Y(n)}" r="4.5" fill="${coul}"/>`).join("");
-  const dernier = jeu.courbe.length - 1;
-  $("courbe").innerHTML = `<p class="note">Personnes encore contagieuses chaque matin.${precedente ? " En pointillés, la semaine précédente dans le même village." : ""}</p>
-  <svg viewBox="0 0 940 160" style="max-width:940px" role="img" aria-label="Contagieux par matin : ${jeu.courbe.join(", ")}"><line x1="40" x2="900" y1="130" y2="130" stroke="#d9cfb6"/>
-  <text x="30" y="134" text-anchor="end">0</text><text x="30" y="${Y(max) + 4}" text-anchor="end">${max}</text>
-  ${Array.from({ length: R.jours + 1 }, (_, j) => `<text x="${X(j)}" y="152" text-anchor="middle">${j < R.jours ? `Matin ${j + 1}` : "Fin"}</text>`).join("")}
-  ${precedente ? trace(precedente.courbe, "#8a8f93", true) : ""}${trace(jeu.courbe, "#c2331f")}<text x="${X(dernier) + 10}" y="${Y(jeu.courbe[dernier]) - 8}" style="fill:#c2331f;font-weight:700">${jeu.courbe[dernier]}</text></svg>`;
-}
-function carnet() {
-  $("vide").hidden = pages.length > 0; $("imprimer").disabled = !pages.length; $("pages").textContent = "";
-  [...pages].reverse().forEach(p => {
-    const d = document.createElement("article"); d.className = "pagecarnet"; const b = p.bilan;
-    d.innerHTML = `<h3>Jour ${p.jour} · Village n° ${p.graine}</h3><img alt="Le village le soir du jour ${p.jour}"><p>${nomPlan(p.plan)}. Transmission ${p.proba} %.</p>
-      <p><b>${b.total}</b> rencontres, <b>${b.pont}</b> habitants sur le pont, <b>${s(b.nouveaux, "nouveau cas", "nouveaux cas")}</b>.</p><p>Hypothèse ${p.correct ? "confirmée" : "démentie"}. ${p.prevu}.</p>
-      <textarea aria-label="Ma phrase" placeholder="J'ai observé que…"></textarea><button>Retirer la page</button>`;
-    d.querySelector("img").src = p.image; const t = d.querySelector("textarea"); t.value = p.note; t.oninput = () => { p.note = t.value; garder(); };
-    d.querySelector("button").onclick = () => { pages.splice(pages.indexOf(p), 1); garder(); afficher(); };
-    $("pages").append(d);
+let texteLegende = "";
+function legende(etats) {
+  const compte = Object.keys(ETATS).map(e => etats.filter(x => x === e).length), cle = compte.join(); if (cle === texteLegende) return; texteLegende = cle;
+  Object.values(ETATS).forEach(([, un, plusieurs], i) => {
+    const li = $("legende").children[i]; li.querySelector("b").textContent = compte[i]; li.querySelector("span").textContent = compte[i] > 1 ? plusieurs : un;
   });
 }
+function suivi(etats) {
+  $("suivi").hidden = jeu.suivi === null; if (jeu.suivi === null) return;
+  const e = etats[jeu.suivi]; let texte = `Habitant n° ${jeu.suivi} : ${ETATS[e][1]}.`;
+  if (jeu.phase !== "choix" && e === "malade" && jeu.journal[moment().j].chezEux.has(jeu.suivi)) texte += " Il reste chez lui aujourd'hui.";
+  if ($("suivi").textContent !== texte) $("suivi").textContent = texte;
+}
 
-/* ---- 100 villages ---- */
-const PLANS = [[false, true], [true, true], [false, false], [true, false]].map(([reparti, pont]) => ({ reparti, pont }));
-async function centVillages() {
-  $("lancer").disabled = true; const N = 100, res = PLANS.map(() => ({ infectes: [], total: 0, marche: 0 }));
-  for (let g = 1; g <= N; g++) {
-    PLANS.forEach((plan, i) => {
-      const journal = M.partie(g, plan, jeu.proba, R.jours), b = M.bilan(journal[0]);
-      res[i].infectes.push(R.population - compte(journal.at(-1).etats, "S")); res[i].total += b.total / N; res[i].marche += b.marche / N;
-    });
-    if (g % 5 === 0) { $("verdict").textContent = `${g} villages sur ${N}…`; await new Promise(r => setTimeout(r)); }
+function formule() {
+  const v = jeu.virus, l = M.LIEUX[jeu.lieu], kMort = (l.population / l.maisons.length - 1) * jeu.k / l.croisements, apres = v.J > 0 && v.M > 0;
+  return `<b>R₀ = ${nb(M.r0(v, jeu.k, kMort))}</b><span>β × k × [P + (D − P) × (1 − S)]${apres ? " + M × β × k mort × J" : ""}</span>
+  <span>${nb(v.beta / 100, 3)} × ${nb(jeu.k)} × [${v.P} + ${v.D - v.P} × ${nb(1 - v.S / 100, 2)}]${apres ? ` + ${nb(v.M / 100, 3)} × ${nb(v.beta / 100, 3)} × ${nb(kMort, 2)} × ${v.J}` : ""}</span>`;
+}
+const liste = (id, options, choisi) => `<select id="${id}">${options.map(([v, t]) => `<option value="${v}" ${String(v) === String(choisi) ? "selected" : ""}>${t}</option>`).join("")}</select>`;
+const modifie = () => jeu.k !== M.LIEUX[jeu.lieu].k || Object.entries(R.virus[jeu.nomVirus]).some(([c, n]) => jeu.virus[c] !== n);
+
+function choix() {
+  Object.assign(jeu, { phase: "choix", journal: null, t: 0, lecture: false, suivi: null }); vues.clear(); $("film").hidden = true;
+  const lieux = Object.entries(M.LIEUX).map(([n, l]) => [n, `${n}, ${l.population} habitants`]);
+  $("panneau").innerHTML = `
+  <div class="ligne"><label for="lieu">Lieu</label>${liste("lieu", lieux, jeu.lieu)}</div>
+  <div class="ligne"><label for="virus">Virus</label>${liste("virus", Object.keys(R.virus).map(n => [n, n]), jeu.nomVirus)}</div>
+  <div class="ligne"><label for="duree">Durée</label>${liste("duree", R.durees.map(n => [n, jours(n)]), jeu.duree)}</div>
+  <div class="formule" id="formule" aria-live="polite"></div>
+  ${REGLAGES.map(([c, lettre, nom, min, max, pas]) => `<label class="reglage"><b>${lettre}</b>${nom}<input type="number" id="r-${c}" min="${min}" max="${max}" step="${pas}"></label>`).join("")}
+  <button class="lien" id="remettre">Remettre les valeurs du virus</button>
+  <details id="plan" ${jeu.avant ? "open" : ""}><summary>Marché et ponts</summary>
+  <div class="ligne"><label for="marche">Marché</label>${liste("marche", [[0, "tout sur la place"], [1, "moitié place, moitié quai"]], +jeu.reparti)}</div>
+  <div class="ligne"><label for="pont">Ponts</label>${liste("pont", [[1, "ouverts"], [0, "fermés"]], +jeu.pont)}</div></details>
+  <div class="devine" id="devine"><label for="reponse">À la fin, combien d'habitants auront été infectés ?</label><input type="number" id="reponse" min="0" max="100" step="1"> %<p class="erreur" id="erreur" hidden>Écris un nombre de 0 à 100.</p></div>
+  <button class="fort" id="lancer">Lancer</button>`;
+  const actualiser = () => {
+    for (const [c] of REGLAGES) $("r-" + c).value = c === "k" ? jeu.k : jeu.virus[c];
+    $("formule").innerHTML = formule(); $("remettre").hidden = !modifie(); $("devine").hidden = jeu.duree === 1; dessiner();
+  };
+  for (const [c, , , min, max, pas] of REGLAGES) $("r-" + c).onchange = e => {
+    let n = Math.min(max, Math.max(min, Number(e.target.value) || 0)); if (pas === 1) n = Math.round(n);
+    if (c === "k") jeu.k = n; else jeu.virus[c] = n;
+    jeu.virus.P = Math.min(jeu.virus.P, jeu.virus.I, jeu.virus.D); actualiser();
+  };
+  $("lieu").onchange = e => { jeu.lieu = e.target.value; jeu.k = M.LIEUX[jeu.lieu].k; vues.clear(); actualiser(); };
+  $("virus").onchange = e => { jeu.nomVirus = e.target.value; prendreVirus(); actualiser(); };
+  $("duree").onchange = e => { jeu.duree = +e.target.value; actualiser(); };
+  $("marche").onchange = e => { jeu.reparti = e.target.value === "1"; actualiser(); };
+  $("pont").onchange = e => { jeu.pont = e.target.value === "1"; actualiser(); };
+  $("remettre").onclick = () => { prendreVirus(); jeu.k = M.LIEUX[jeu.lieu].k; actualiser(); };
+  $("lancer").onclick = lancer; $("reponse").onkeydown = e => { if (e.key === "Enter") lancer(); };
+  actualiser();
+}
+
+function lancer() {
+  const champ = $("reponse"), n = champ.valueAsNumber;
+  if (jeu.duree > 1 && !(n >= 0 && n <= 100)) { $("erreur").hidden = false; champ.focus(); return; }
+  jeu.reponse = jeu.duree > 1 ? Math.round(n) : null;
+  jeu.journal = M.partie(jeu.lieu, jeu.virus, jeu.k, jeu.duree, jeu.hasard, jeu.reparti, jeu.pont);
+  Object.assign(jeu, { phase: "film", t: 0, lecture: true, suivi: null, bilan: M.bilan(jeu.lieu, jeu.virus, jeu.journal, jeu.hasard) }); vues.clear();
+  $("temps").max = jeu.duree * PAS; $("film").hidden = false;
+  $("panneau").innerHTML = `<h2>${jeu.nomVirus}, ${jours(jeu.duree)}</h2><div id="courbe"></div>
+  ${jeu.reponse === null ? "" : `<p>Ta réponse : ${jeu.reponse} %</p>`}<p>Un cercle rouge montre une nouvelle infection. Clique sur un habitant pour le suivre.</p><button id="passer">Aller à la fin</button>`;
+  $("passer").onclick = () => avancer(jeu.duree * PAS);
+  jourTrace = -1; avancer(0); $("cadre").scrollIntoView({ block: "nearest" });
+}
+
+function courbe(jusqua) {
+  const n = jeu.duree, X = j => 34 + j * 290 / n, Y = p => 140 - p * 1.25, population = M.LIEUX[jeu.lieu].population;
+  const part = l => 100 * l.filter(j => j >= 0).length / population;
+  const points = [part(jeu.journal[0].matin), ...jeu.journal.slice(0, jusqua).map(j => part(j.soir))], bout = points.length - 1;
+  return `<svg viewBox="0 0 340 162" role="img" aria-label="Habitants infectés depuis le début : ${nb(points[bout], 0)} %">
+  ${[0, 50, 100].map(p => `<line x1="34" x2="324" y1="${Y(p)}" y2="${Y(p)}" stroke="#d9dcda"/><text x="28" y="${Y(p) + 4}" text-anchor="end">${p}</text>`).join("")}
+  ${jeu.reponse === null ? "" : `<line x1="34" x2="324" y1="${Y(jeu.reponse)}" y2="${Y(jeu.reponse)}" stroke="#1f2421" stroke-dasharray="5 4"/>`}
+  <polyline points="${points.map((p, j) => `${X(j)},${Y(p)}`).join(" ")}" fill="none" stroke="#c2331f" stroke-width="3" stroke-linejoin="round"/><circle cx="${X(bout)}" cy="${Y(points[bout])}" r="4.5" fill="#c2331f"/>
+  <text x="34" y="158">Infectés (%)</text><text x="324" y="158" text-anchor="end">jour ${n}</text></svg>`;
+}
+
+function resultat() {
+  jeu.phase = "resultat"; jeu.lecture = false;
+  const b = jeu.bilan, ecart = Math.abs(jeu.reponse - b.infectes), note = jeu.reponse === null ? "" : ecart <= 10 ? "Bravo !" : ecart <= 30 ? "Pas mal !" : "Tu peux faire mieux.";
+  const partie = { bilan: b, reponse: jeu.reponse, cle: [jeu.lieu, jeu.duree].join() }, avant = jeu.avant?.cle === partie.cle ? jeu.avant : null; jeu.avant = partie;
+  const ligne = (nom, f) => `<tr><td>${nom}</td>${avant ? `<td>${f(avant)}</td>` : ""}<td>${f(partie)}</td></tr>`;
+  $("panneau").innerHTML = `${note ? `<p class="message ${ecart <= 10 ? "bravo" : ""}" role="status">${note}</p>` : `<h2>Fin de la journée</h2>`}
+  <table>${avant ? "<thead><tr><th></th><th>avant</th><th>maintenant</th></tr></thead>" : ""}<tbody>
+  ${ligne("Habitants infectés", p => p.bilan.infectes + " %")}${jeu.reponse === null ? "" : ligne("Ta réponse", p => p.reponse === null ? "" : p.reponse + " %")}
+  ${ligne("Morts", p => p.bilan.morts)}${ligne("Personnes croisées par jour", p => p.bilan.croisements)}</tbody></table>
+  ${jeu.duree > 1 ? `<div id="courbe">${courbe(jeu.duree)}</div><h2>Et avec un autre hasard ?</h2><div id="cent" aria-live="polite"><p>Le jeu rejoue 100 parties…</p></div>` : ""}
+  <div class="actions"><button class="fort" id="changer">Changer un réglage</button><button id="autre">Nouvelle partie</button></div>`;
+  $("changer").onclick = () => { choix(); scrollTo(0, 0); };
+  $("autre").onclick = () => { jeu.hasard = auHasard(); jeu.avant = null; choix(); scrollTo(0, 0); };
+  if (jeu.duree > 1) centParties(jeu.journal);
+}
+async function centParties(journal) {
+  const fins = [];
+  for (let g = 1; g <= 100; g++) {
+    if (g % 5 === 1) await new Promise(r => setTimeout(r));
+    if (jeu.journal !== journal) return;
+    fins.push(M.bilan(jeu.lieu, jeu.virus, M.partie(jeu.lieu, jeu.virus, jeu.k, jeu.duree, g, jeu.reparti, jeu.pont), g).infectes);
   }
-  const [a, b] = [res[0].infectes, res[1].infectes], mieux = a.filter((n, i) => b[i] < n).length, pire = a.filter((n, i) => b[i] > n).length;
-  $("verdict").innerHTML = `Pont ouvert, répartir le marché réduit le nombre d'infectés dans <b>${mieux} villages sur ${N}</b>. Il l'augmente dans ${pire} villages. Transmission : ${jeu.proba} % par contact.`;
-  const haut = Math.max(...res.flatMap(r => { const h = Array(41).fill(0); r.infectes.forEach(n => h[n]++); return h; }));
-  $("villages").innerHTML = res.map((r, i) => {
-    const h = Array(41).fill(0); r.infectes.forEach(n => h[n]++); const m = r.infectes.reduce((x, y) => x + y) / N, X = n => 14 + n * 12;
-    return `<div><h3>${nomPlan(PLANS[i])}</h3><p class="note">${m.toFixed(1).replace(".", ",")} infectés en moyenne · ${Math.round(r.total)} rencontres au jour 1 · ${Math.round(r.marche)} habitants au marché</p>
-    <svg viewBox="0 0 520 112" role="img" aria-label="${nomPlan(PLANS[i])} : ${m.toFixed(1)} infectés en moyenne">${h.map((n, k) => n ? `<rect x="${X(k) - 5}" y="${90 - 72 * n / haut}" width="10" height="${72 * n / haut}" rx="2" fill="#c2331f"><title>${n} villages avec ${k} infectés</title></rect>` : "").join("")}
-    <line x1="8" x2="506" y1="90.5" y2="90.5" stroke="#22303a"/><line x1="${X(m)}" x2="${X(m)}" y1="12" y2="90" stroke="#22303a" stroke-width="2" stroke-dasharray="4 3"/><text x="${X(m) + (m > 32 ? -6 : 6)}" y="14" ${m > 32 ? 'text-anchor="end"' : ""}>moyenne</text>
-    ${[0, 10, 20, 30, 40].map(k => `<text x="${X(k)}" y="106" text-anchor="middle">${k}</text>`).join("")}</svg></div>`;
-  }).join("");
-  $("lancer").disabled = false;
+  fins.sort((a, b) => a - b);
+  const barres = Array(10).fill(0); fins.forEach(p => barres[Math.min(9, Math.floor(p / 10))]++);
+  const haut = Math.max(...barres), X = i => 10 + i * 32, ici = Math.min(9, Math.floor(jeu.bilan.infectes / 10));
+  $("cent").innerHTML = `<p>Sur 100 parties avec ces réglages, 80 finissent entre ${fins[10]} % et ${fins[89]} % d'infectés.</p>
+  <svg viewBox="0 0 340 112" role="img" aria-label="Nombre de parties selon le pourcentage d'infectés">${barres.map((n, i) => n ? `<rect x="${X(i) + 1}" y="${88 - 70 * n / haut}" width="30" height="${70 * n / haut}" fill="${i === ici ? "#c2331f" : "#aab1ad"}"/><text x="${X(i) + 16}" y="${83 - 70 * n / haut}" text-anchor="middle">${n}</text>` : "").join("")}
+  <line x1="10" x2="330" y1="88.5" y2="88.5" stroke="#7b827e"/>${[0, 50, 100].map(p => `<text x="${10 + p * 3.2}" y="106" text-anchor="${p === 0 ? "start" : p === 100 ? "end" : "middle"}">${p} %</text>`).join("")}</svg><p>En rouge, le groupe de ta partie.</p>`;
 }
 
-/* ---- Commandes ---- */
-$("suivre").innerHTML = `<option value="">aucun</option>` + Array.from({ length: R.population }, (_, h) => `<option value="${h}">n° ${h}</option>`).join("");
-function suivre(h) {
-  jeu.suivi = h; fiche(); dessiner(); const c = $("cadre");
-  if (h !== null && c.scrollWidth > c.clientWidth) c.scrollLeft = position(h, jeu.pas)[0] / toile.width * toile.clientWidth - c.clientWidth / 2;
+let jourTrace = -1;
+function avancer(t) {
+  const fin = jeu.duree * PAS; jeu.t = Math.min(fin, Math.max(0, t));
+  if (jeu.t >= fin) { jeu.lecture = false; if (jeu.phase === "film") resultat(); }
+  const { j, pas } = moment(), minutes = 480 + Math.floor(pas) * 5;
+  $("temps").value = jeu.t; $("lecture").textContent = jeu.lecture ? "Pause" : jeu.t >= fin ? "Revoir" : "Lire";
+  $("moment").textContent = `Jour ${j + 1}, ${Math.floor(minutes / 60)} h ${String(minutes % 60).padStart(2, "0")}`;
+  if (jeu.phase === "film" && j !== jourTrace) { jourTrace = j; $("courbe").innerHTML = courbe(j); }
+  dessiner();
 }
-let tour = 0;
-const prochain = liste => { if (liste.length) suivre(liste[tour++ % liste.length]); return liste.length; };
-$("suivre").onchange = e => suivre(e.target.value === "" ? null : +e.target.value);
-$("cas").onclick = () => { $("trajets").checked = false; if (!prochain([...jeu.res.nouveaux])) $("fiche").innerHTML = "<h3>Aucun nouveau cas</h3><p>Regarde un contact sans transmission.</p>"; };
-$("epargne").onclick = () => {
-  $("trajets").checked = false;
-  const l = new Set(); jeu.res.contacts.filter(aRisque).forEach(c => l.add(jeu.matin[c.a] === 0 ? c.a : c.b)); jeu.res.nouveaux.forEach(h => l.delete(h));
-  if (!prochain([...l])) $("fiche").innerHTML = "<h3>Aucun contact de ce type</h3><p>Personne n'a croisé un contagieux sans être infecté.</p>";
-};
-$("trajets").onchange = () => { $("aideTrajets").hidden = !$("trajets").checked; jeu.lecture = false; jeu.pas = PAS; temps(); dessiner(); };
+$("legende").innerHTML = Object.keys(ETATS).map(() => `<li><canvas width="42" height="54"></canvas><b></b><span></span></li>`).join("");
+Object.keys(ETATS).forEach((e, i) => personnage($("legende").children[i].firstChild.getContext("2d"), 21, 50, i, e, false, 0));
+$("lecture").onclick = () => { if (jeu.t >= jeu.duree * PAS) jeu.t = 0; jeu.lecture = !jeu.lecture; avancer(jeu.t); };
+$("temps").oninput = e => { jeu.lecture = false; avancer(+e.target.value); };
 toile.onclick = e => {
   const b = toile.getBoundingClientRect(), x = (e.clientX - b.left) * toile.width / b.width, y = (e.clientY - b.top) * toile.height / b.height;
-  const proches = jeu.matin.map((_, h) => { const [a, c] = position(h, jeu.pas); return [Math.hypot(a - x, c - 22 - y), h]; }).filter(p => p[0] < 42).sort((a, b) => a[0] - b[0]);
-  // Dans un groupe, chaque nouveau clic passe à l'habitant suivant.
-  if (proches.length) { const i = proches.findIndex(p => p[1] === jeu.suivi); suivre(proches[(i + 1) % proches.length][1]); } else suivre(null);
-};
-$("lecture").onclick = () => { if (jeu.pas >= PAS) jeu.pas = 0; $("trajets").checked = false; $("aideTrajets").hidden = true; jeu.lecture = !jeu.lecture; temps(); };
-$("pasSuivant").onclick = () => { jeu.lecture = false; avancer(Math.floor(jeu.pas) + 1); };
-$("temps").max = PAS; $("temps").oninput = e => { jeu.lecture = false; avancer(+e.target.value); };
-$("imprimer").onclick = () => print(); $("lancer").onclick = centVillages;
-$("nouveau").onclick = () => {
-  jeu.proba = +$("proba").value; jeu.graine = Math.min(9999, Math.max(1, Math.floor(+$("graine").value) || 1)); precedente = null; recommencer(); scrollTo(0, 0);
+  const proches = Array.from({ length: M.LIEUX[jeu.lieu].population }, (_, h) => { const [a, c] = position(h); return [Math.hypot(a - x, c - 22 - y), h]; }).filter(p => p[0] < 42).sort((a, b) => a[0] - b[0]);
+  jeu.suivi = proches.length ? proches[(proches.findIndex(p => p[1] === jeu.suivi) + 1) % proches.length][1] : null; dessiner();
 };
 $("verifier").onclick = () => {
-  const bons = R.references.filter(r => M.partie(r.graine, r.plan, r.proba, R.jours).every((j, i) =>
-    j.etats.join() === r.etats[i].join() && j.contacts.length === r.contacts[i])).length;
+  const bons = R.references.filter(r => M.partie(r.lieu, R.virus[r.virus], M.LIEUX[r.lieu].k, 14, 7, r.reparti, true).at(-1).soir.join() === r.soir.join()).length;
   $("preuve").textContent = `${bons} parties identiques sur ${R.references.length}.`;
 };
-function avancer(pas) {
-  jeu.pas = Math.min(PAS, pas);
-  if (jeu.pas >= PAS) { jeu.lecture = false; if (jeu.phase === "film") return auSoir(); }
-  temps(); fiche(false); dessiner();
-}
 let dernier = 0;
 function boucle(t) {
   const dt = Math.min(.1, (t - dernier) / 1000); dernier = t;
-  if (jeu.lecture) avancer(jeu.pas + dt * 7 * $("vitesse").value);
+  if (jeu.lecture) avancer(jeu.t + dt * rythme() * $("vitesse").value);
   requestAnimationFrame(boucle);
 }
-recommencer(); requestAnimationFrame(boucle);
+choix(); requestAnimationFrame(boucle);
 </script>
 </body>
 </html>

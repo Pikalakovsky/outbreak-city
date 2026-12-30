@@ -1,12 +1,26 @@
-// Refait dans le navigateur les calculs de village.py, avec les mêmes noms de fonctions.
-// tests.py compare les 2 programmes. Les réglages viennent de Python, dans R.
 function creerMoteur(R) {
-  const { carte, lieux, etals, etalsRepartis, maisons, population, pas: PAS, duree, visites, arret } = R;
-  const L = carte[0].length, H = carte.length;
-  const [PREMIER_CAS, DEPART, ACHATS, CONTAGION] = [1, 2, 3, 4];
-  const cle = ([x, y]) => y * L + x; // Une case devient un seul nombre.
-  const signe = c => carte[Math.floor(c / L)][c % L];
-  const [E, ER, M] = [etals.map(cle), etalsRepartis.map(cle), maisons.map(cle)];
+  const { sols, pas: PAS, visites, arret } = R;
+  const [PREMIERS, DEPART, ACHATS, CONTAGION, REPOS, MORT] = [1, 2, 3, 4, 5, 6];
+  const LIEUX = {};
+  for (const [nom, l] of Object.entries(R.lieux)) {
+    const L = l.carte[0].length, numero = ([x, y]) => y * L + x;
+    LIEUX[nom] = { ...l, L, H: l.carte.length, etals: l.etals.map(numero), repartis: l.etals_repartis.map(numero), maisons: l.maisons.map(numero) };
+  }
+
+  const memoire = f => {
+    const connus = new Map();
+    return (...args) => {
+      const cle = args.join();
+      if (!connus.has(cle)) connus.set(cle, f(...args));
+      return connus.get(cle);
+    };
+  };
+
+  function r0(virus, k, kMort = 0) {
+    const beta = virus.beta / 100, s = virus.S / 100, m = virus.M / 100;
+    const vivant = beta * k * (virus.P + (virus.D - virus.P) * (1 - s));
+    return vivant + m * beta * kMort * virus.J;
+  }
 
   function tirage(...nombres) {
     let h = 2166136261;
@@ -21,124 +35,135 @@ function creerMoteur(R) {
     return h % 10000;
   }
 
-  const maison = h => M[h % M.length];
-  const praticable = (x, y, pont) => x >= 0 && x < L && y >= 0 && y < H &&
-    carte[y][x] in lieux && (pont || carte[y][x] !== "=");
+  const maison = (lieu, h) => LIEUX[lieu].maisons[h % LIEUX[lieu].maisons.length];
+  const praticable = ({ carte, L, H }, x, y, pont) =>
+    x >= 0 && x < L && y >= 0 && y < H && carte[y][x] in sols && (pont || carte[y][x] !== "=");
 
-  const connus = new Map();
-  function chemin(depart, arrivee, pont) {
-    const k = `${depart},${arrivee},${pont}`;
-    if (!connus.has(k)) {
-      const origine = new Map([[depart, null]]), file = [depart];
-      for (const c of file) {
-        const x = c % L, y = Math.floor(c / L);
-        for (const [a, b] of [[x, y - 1], [x + 1, y], [x, y + 1], [x - 1, y]]) {
-          const v = b * L + a;
-          if (praticable(a, b, pont) && !origine.has(v)) { origine.set(v, c); file.push(v); }
-        }
+  const chemin = memoire((lieu, depart, arrivee, pont) => {
+    const l = LIEUX[lieu], origine = new Map([[depart, null]]), file = [depart];
+    for (const c of file) {
+      const x = c % l.L, y = Math.floor(c / l.L);
+      for (const [a, b] of [[x, y - 1], [x + 1, y], [x, y + 1], [x - 1, y]]) {
+        const v = b * l.L + a;
+        if (praticable(l, a, b, pont) && !origine.has(v)) { origine.set(v, c); file.push(v); }
       }
-      let trajet = null;
-      if (origine.has(arrivee)) {
-        trajet = [];
-        for (let c = arrivee; c !== depart; c = origine.get(c)) trajet.push(c);
-        trajet.reverse();
-      }
-      connus.set(k, trajet);
     }
-    return connus.get(k);
-  }
+    if (!origine.has(arrivee)) return null;
+    const trajet = [];
+    for (let c = arrivee; c !== depart; c = origine.get(c)) trajet.push(c);
+    return trajet.reverse();
+  });
 
-  function etalsDuJour(h, jour, graine, plan) {
-    const quai = [3, 4, 5], place = [0, 1, 2];
-    const preferences = !plan.reparti ? [[0, 1, 2, 3, 4, 5]] : h % 2 === 0 ? [quai, place] : [place, quai];
-    const cases = plan.reparti ? ER : E;
-    for (const groupe of preferences) {
-      if (chemin(maison(h), cases[groupe[0]], plan.pont) !== null) {
-        return groupe.map(e => [tirage(graine, jour, ACHATS, h, e), e])
-          .sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, visites).map(t => cases[t[1]]);
-      }
+  function etalsDuJour(lieu, h, jour, reparti, pont) {
+    const { etals, repartis, L } = LIEUX[lieu], place = repartis.slice(0, 3), quai = repartis.slice(3);
+    const groupes = !reparti ? [etals] : h % 2 === 0 ? [quai, place] : [place, quai];
+    for (const groupe of groupes) {
+      if (chemin(lieu, maison(lieu, h), groupe[0], pont) === null) continue;
+      return groupe.map(c => [tirage(jour, ACHATS, h, c % L, Math.floor(c / L)), c])
+        .sort((a, b) => a[0] - b[0]).slice(0, visites).map(t => t[1]);
     }
     return [];
   }
 
-  function trajetDuJour(h, jour, graine, plan) {
-    let ici = maison(h);
-    const trajet = Array(1 + tirage(graine, jour, DEPART, h) % 20).fill(ici);
-    const achats = etalsDuJour(h, jour, graine, plan);
-    for (const etal of achats) {
-      trajet.push(...chemin(ici, etal, plan.pont), ...Array(arret).fill(etal));
+  function trajetDuJour(lieu, h, jour, reparti, pont) {
+    const chezLui = maison(lieu, h);
+    let ici = chezLui;
+    const trajet = Array(1 + tirage(jour, DEPART, h) % 20).fill(ici);
+    for (const etal of etalsDuJour(lieu, h, jour, reparti, pont)) {
+      trajet.push(...chemin(lieu, ici, etal, pont), ...Array(arret).fill(etal));
       ici = etal;
     }
-    if (achats.length) trajet.push(...chemin(ici, maison(h), plan.pont));
-    while (trajet.length < PAS + 1) trajet.push(maison(h));
+    if (ici !== chezLui) trajet.push(...chemin(lieu, ici, chezLui, pont));
+    while (trajet.length < PAS + 1) trajet.push(chezLui);
     return trajet;
   }
 
-  function rencontres(trajets) {
-    const contacts = new Map();
-    const noter = (a, b, pas, c) => {
-      const k = Math.min(a, b) * 1000 + Math.max(a, b);
-      if (!contacts.has(k)) contacts.set(k, { a: Math.min(a, b), b: Math.max(a, b), pas, lieu: c, fois: 0 });
-      contacts.get(k).fois++;
-    };
-    for (let pas = 0; pas < trajets[0].length; pas++) {
+  const trajets = memoire((lieu, jour, reparti, pont) =>
+    Array.from({ length: LIEUX[lieu].population }, (_, h) => trajetDuJour(lieu, h, jour, reparti, pont)));
+
+  const croisements = memoire((lieu, jour, reparti, pont) => {
+    const tous = trajets(lieu, jour, reparti, pont), paires = new Map();
+    const noter = (a, b, pas) => { const cle = a * 1000 + b; if (!paires.has(cle)) paires.set(cle, [a, b, pas]); };
+    for (let pas = 0; pas <= PAS; pas++) {
       const presents = new Map();
-      trajets.forEach((t, h) => {
+      tous.forEach((t, h) => {
         const la = presents.get(t[pas]);
-        if (la) { for (const autre of la) noter(autre, h, pas, t[pas]); la.push(h); }
-        else presents.set(t[pas], [h]);
+        if (la) { for (const autre of la) noter(autre, h, pas); la.push(h); } else presents.set(t[pas], [h]);
       });
-      if (pas > 0) trajets.forEach((t, h) => {
-        const avant = t[pas - 1], c = t[pas];
-        if (avant !== c) for (const autre of presents.get(avant) || [])
-          if (autre > h && trajets[autre][pas - 1] === c) noter(h, autre, pas, c);
+      if (pas > 0) tous.forEach((t, h) => {
+        for (const autre of presents.get(t[pas - 1]) || [])
+          if (autre > h && tous[autre][pas - 1] === t[pas]) noter(h, autre, pas);
       });
     }
-    return [...contacts.values()];
+    return [...paires.values()];
+  });
+
+  function etat(jours, h, virus, hasard) {
+    const debut = virus.I - virus.P;
+    if (jours < 0) return "sain";
+    if (jours < debut) return "incubation";
+    if (jours < virus.I) return "contagieux";
+    if (jours < debut + virus.D) return "malade";
+    return tirage(hasard, MORT, h) < virus.M * 100 ? "mort" : "guéri";
   }
 
-  function contagion(etats, contacts, jour, graine, proba) {
-    const nouveaux = new Set();
-    for (const { a, b } of contacts)
+  function transmet(jours, h, virus, hasard) {
+    const situation = etat(jours, h, virus, hasard);
+    return situation === "contagieux" || situation === "malade" ||
+      (situation === "mort" && jours < virus.I - virus.P + virus.D + virus.J);
+  }
+
+  function resteChezLui(jours, h, virus, hasard, jour) {
+    const situation = etat(jours, h, virus, hasard);
+    if (situation === "malade") return tirage(hasard, jour, REPOS, h) < virus.S * 100;
+    return situation === "mort";
+  }
+
+  function premierMatin(lieu, virus, hasard) {
+    const { population, premiers } = LIEUX[lieu];
+    const ordre = Array.from({ length: population }, (_, h) => [tirage(hasard, PREMIERS, h), h]).sort((a, b) => a[0] - b[0]);
+    const infectes = new Set(ordre.slice(0, premiers).map(t => t[1]));
+    return Array.from({ length: population }, (_, h) => infectes.has(h) ? virus.I - virus.P : -1);
+  }
+
+  function journee(lieu, virus, k, matin, jour, hasard, reparti, pont) {
+    const chezEux = new Set(), sources = new Set(), nouveaux = new Map();
+    matin.forEach((j, h) => {
+      if (resteChezLui(j, h, virus, hasard, jour)) chezEux.add(h);
+      if (transmet(j, h, virus, hasard)) sources.add(h);
+    });
+    const seuil = virus.beta * 100 * k / LIEUX[lieu].croisements;
+    let total = 0;
+    for (const [a, b, pas] of croisements(lieu, jour, reparti, pont)) {
+      if ((chezEux.has(a) || chezEux.has(b)) && maison(lieu, a) !== maison(lieu, b)) continue;
+      total++;
       for (const [source, cible] of [[a, b], [b, a]])
-        if (etats[source] > 0 && etats[cible] === 0 && tirage(graine, jour, CONTAGION, a, b) < proba * 100)
-          nouveaux.add(cible);
-    return nouveaux;
+        if (sources.has(source) && matin[cible] < 0 && tirage(hasard, jour, CONTAGION, a, b) < seuil)
+          nouveaux.set(cible, Math.min(pas, nouveaux.get(cible) ?? PAS));
+    }
+    const soir = matin.map((j, h) => nouveaux.has(h) ? 0 : j >= 0 ? j + 1 : -1);
+    return { matin, soir, nouveaux, chezEux, croisements: total };
   }
 
-  const soir = (etats, nouveaux) => etats.map((e, h) =>
-    nouveaux.has(h) ? duree : e === 1 ? -1 : e > 1 ? e - 1 : e);
-
-  function premierMatin(graine) {
-    const etats = Array(population).fill(0);
-    etats[tirage(graine, PREMIER_CAS) % population] = duree;
-    return etats;
-  }
-
-  function journee(etats, jour, graine, plan, proba) {
-    const trajets = etats.map((_, h) => trajetDuJour(h, jour, graine, plan));
-    const contacts = rencontres(trajets);
-    const nouveaux = contagion(etats, contacts, jour, graine, proba);
-    return { trajets, contacts, nouveaux, etats: soir(etats, nouveaux) };
-  }
-
-  function bilan(r) {
-    const parLieu = Object.fromEntries(Object.values(lieux).map(n => [n, 0]));
-    for (const c of r.contacts) parLieu[lieux[signe(c.lieu)]]++;
-    const passes = signes => r.trajets.filter(t => t.some(c => signes.includes(signe(c)))).length;
-    return { lieux: parLieu, total: r.contacts.length, pont: passes("="), marche: passes("PQ"), nouveaux: r.nouveaux.size };
-  }
-
-  function partie(graine, plan, proba, jours) {
-    let etats = premierMatin(graine);
+  function partie(lieu, virus, k, jours, hasard, reparti, pont) {
+    let matin = premierMatin(lieu, virus, hasard);
     const journal = [];
     for (let jour = 1; jour <= jours; jour++) {
-      journal.push(journee(etats, jour, graine, plan, proba));
-      etats = journal[jour - 1].etats;
+      journal.push(journee(lieu, virus, k, matin, jour, hasard, reparti, pont));
+      matin = journal[jour - 1].soir;
     }
     return journal;
   }
 
-  return { L, H, tirage, maison, signe, premierMatin, journee, bilan, partie, nomLieu: c => lieux[signe(c)] };
+  function bilan(lieu, virus, journal, hasard) {
+    const { population } = LIEUX[lieu], soir = journal.at(-1).soir;
+    return {
+      infectes: Math.floor(100 * soir.filter(j => j >= 0).length / population + 0.5),
+      morts: soir.filter((j, h) => etat(j, h, virus, hasard) === "mort").length,
+      croisements: Math.floor(2 * journal.reduce((n, j) => n + j.croisements, 0) / population / journal.length + 0.5),
+    };
+  }
+
+  return { LIEUX, r0, tirage, maison, trajets, etat, partie, bilan };
 }
 if (typeof module !== "undefined") module.exports = creerMoteur;
