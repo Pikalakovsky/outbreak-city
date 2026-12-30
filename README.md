@@ -1,49 +1,67 @@
-# Outbreak City
+# Outbreak City · De proche en proche
 
-Sur les 1 000 habitants du port, 8 sont déjà contagieux. La fête approche. Avec 88 crédits, peux-tu rester sous le seuil de 100 personnes contagieuses à la fois pendant 24 jours ?
+Dans un village de 40 habitants, 1 personne est contagieuse. Demain, tout le monde va au marché. Si le virus reste le même, pourquoi l'épidémie change-t-elle quand on déplace le marché ?
 
 [![Télécharger le jeu](telecharger.svg)](https://github.com/Pikalakovsky/outbreak-city/releases/latest/download/Outbreak-City.html)
 
 1. Clique sur **Télécharger le jeu**.
 2. Dans **Téléchargements**, double-clique sur `Outbreak-City.html`.
-3. Choisis une mesure ou clique sur **Attendre**. Chaque tour dure 3 jours.
+3. Choisis où installer le marché, écris ton hypothèse et joue la journée.
 
-Le jeu s’ouvre dans ton navigateur et fonctionne hors ligne, sans installation.
+Le jeu s'ouvre dans ton navigateur et fonctionne hors ligne, sans installation.
 
-![Jour 18. Il reste 12 crédits avant la finale au stade.](port.png)
+![Les trajets de 2 essais superposés. En violet, le marché réparti envoie plus d'habitants sur le pont.](capture.png)
 
-## Questions pour l’oral
+## Démonstration en 3 minutes
 
-### 1. À quoi sert la carte dans le calcul des contaminations ?
+| Temps | À faire | Question pour la classe |
+|---|---|---|
+| 0 à 1 min | Laisse le marché sur la place et joue le jour 1. Mets sur pause quand un cercle rouge apparaît. | Qui a pu rencontrer la personne contagieuse ? |
+| 1 à 2 min | Clique sur **Revenir au matin**. Répartis le marché entre la place et le quai, puis rejoue. | Le pont va-t-il se remplir ? |
+| 2 à 3 min | Coche **Superposer les trajets** et compare les 2 colonnes. | A-t-on réduit les rencontres ou déplacé la foule ? |
 
-Elle n’intervient pas dans le calcul. Elle me permet de voir qui peut encore attraper le virus, qui est contagieux et qui a guéri.
+Dans le village n° 12, répartir le marché fait passer les rencontres de 436 à 358. Le nombre d'habitants sur le pont double, de 10 à 20. Le plan réduit donc les rencontres et déplace aussi une partie de la foule.
 
-Le programme calcule le risque de départ à partir du nombre de personnes contagieuses dans toute la ville. Le risque calculé ne change pas si une personne contagieuse habite dans mon immeuble ou de l’autre côté de la rivière. C’est une limite du modèle. En réalité, je croise bien plus souvent mes proches qu’un inconnu à l’autre bout de la ville.
+## Questions pour l'oral
 
-### 2. Les masques sont donc plus efficaces que la ventilation, 55 % contre 25 % ?
+### 1. Comment le programme sait-il que 2 habitants se rencontrent ?
 
-Non. Les 55 % et les 25 % sont des valeurs choisies pour équilibrer le jeu. Le programme s’en sert pour calculer les contaminations. Il ne peut donc pas prouver que ces valeurs sont justes dans la réalité.
+Chaque habitant occupe 1 case à chaque étape. Le programme range les habitants par case dans un dictionnaire. Ceux qui partagent la même case se rencontrent. Il existe un 2ᵉ cas. Sur le pont, 2 personnes face à face échangent leurs cases sans jamais être ensemble sur la même. Le programme compte aussi cette rencontre.
 
-Même dans le jeu, la durée compte. Les masques réduisent le risque de 55 % pendant 3 jours. La ventilation le réduit de 25 % jusqu’à la fin de la partie. Si je l’achète au tour 1, elle agit pendant 24 jours.
+### 2. Un contact suffit-il pour être infecté ?
+
+Non. Chaque contact à risque donne lieu à un tirage au sort, avec 5 chances sur 100 au départ. On peut suivre un habitant qui a croisé un malade et qui reste vert.
+
+### 3. Comment savoir si le résultat vient du plan ou du hasard ?
+
+Les 2 essais utilisent les mêmes tirages. Une seule partie peut quand même tromper. Le bouton **Simuler 100 villages** joue la même semaine 100 fois. Répartir le marché réduit le nombre d'infectés dans 74 villages, l'augmente dans 17 et ne change rien dans 9.
+
+### 4. Quelles sont les limites du modèle ?
+
+Les habitants suivent tous la même journée et les chiffres sont inventés. Le jeu montre l'effet d'une règle de rencontre. Il ne prévoit aucune épidémie réelle.
 
 ## Voir le code Python
 
-[Ouvrir le notebook dans Google Colab](https://colab.research.google.com/github/Pikalakovsky/outbreak-city/blob/main/Outbreak_City.ipynb) · [Lire les règles de la simulation](modele.py)
+[Ouvrir le notebook dans Google Colab](https://colab.research.google.com/github/Pikalakovsky/outbreak-city/blob/main/Outbreak_City.ipynb) · [Lire les règles du village](village.py)
 
-Le virus est fictif. La version hors ligne propose 3 séries de tirages au sort (graines 42, 17 et 43). Pour choisir une autre graine, utilise Colab ou Streamlit.
+| Fichier | Rôle |
+|---|---|
+| `village.py` | Les règles : carte, trajets, rencontres et contagion |
+| `moteur.js` | Les mêmes calculs pour le navigateur |
+| `page.html` | L'écran du jeu |
+| `exporter.py` | Fabrique le jeu à télécharger et le notebook |
+| `tests.py` | Vérifie les règles et compare Python au navigateur |
 
 <details>
-<summary>Lancer Streamlit ou refaire le fichier à télécharger</summary>
+<summary>Changer une règle</summary>
 
-Avec Python 3.13, ouvre un terminal dans le dossier du projet.
+Modifie `village.py`, puis lance ces 2 commandes dans le dossier du projet.
 
 ```bash
-python -m pip install -r requirements.txt
-python -m streamlit run app.py
+python exporter.py
+python tests.py
 ```
 
-Sous Windows, tu peux aussi double-cliquer sur `Jouer.cmd`.
-
-La commande `python exporter.py` calcule les suites de décisions possibles avec le modèle Python et crée `Outbreak-City.html`. Le navigateur affiche les résultats de chaque choix en JavaScript.
+Si tu changes un calcul, change-le aussi dans `moteur.js`. Le dernier test signale tout écart entre les 2 fichiers. Il a besoin de Node.js.
 
 </details>
