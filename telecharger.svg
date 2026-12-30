@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="246" height="52" viewBox="0 0 246 52" role="img" aria-label="Télécharger le jeu">
+  <rect x="1" y="1" width="244" height="50" rx="8" fill="#00695c"/>
+  <path d="M29 14V30M22 23L29 30L36 23M18 31V36H40V31" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="54" y="32" fill="#fff" font-family="Arial, sans-serif" font-size="19" font-weight="bold">Télécharger le jeu</text>
+</svg>
